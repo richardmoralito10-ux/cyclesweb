@@ -1,0 +1,746 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+    --void-negro: #07060A;
+    --negro-superficie: #0C0B10;
+    --indigo-profundo: #130D33;
+    --purpura-corrupcion: #3E2954;
+    --verde-bosque: #49B65B;
+    --verde-aurora: #66D424;
+    --azul-constructor: #38BDF8;
+    --rojo-guerrero: #EF4444;
+    --texto-claro: #F2F1F6;
+    --texto-secundario: #8E899E;
+    --borde-sutil: rgba(255, 255, 255, 0.1);
+    --acento-activo: #38BDF8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--void-negro);
+    color: var(--texto-claro);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--void-negro);
+    background-image: radial-gradient(circle at 88% 6%, rgba(62, 41, 84, 0.18) 0%, transparent 40%);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.barra-superior {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 6%;
+    background-color: rgba(7, 6, 10, 0.94);
+    border-bottom: 1px solid var(--borde-sutil);
+    backdrop-filter: blur(10px);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.indicador-estado {
+    width: 10px;
+    height: 10px;
+    background-color: var(--verde-aurora);
+    box-shadow: 0 0 10px var(--verde-aurora);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.titulo-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.18em;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.navegacion a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.navegacion a:hover {
+    color: var(--texto-claro);
+}
+
+.navegacion .enlace-descarga {
+    color: var(--void-negro);
+    background-color: var(--verde-aurora);
+    padding: 0.45rem 1rem;
+    font-weight: 700;
+}
+
+.navegacion .enlace-descarga:hover {
+    background-color: var(--verde-bosque);
+    color: var(--void-negro);
+}
+
+main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 6%;
+}
+
+.portada {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    padding: 4.5rem 0 5rem;
+    border-bottom: 1px solid var(--borde-sutil);
+    align-items: center;
+}
+
+.etiqueta-tecnica {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--verde-aurora);
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+}
+
+.portada-info h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3.4rem, 6.5vw, 5.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 1.4rem;
+}
+
+.resumen-principal {
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+}
+
+.acciones-portada {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.8rem;
+}
+
+.boton-primario {
+    background-color: var(--verde-aurora);
+    color: var(--void-negro);
+    padding: 0.9rem 1.8rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--verde-aurora);
+    transition: background-color 0.2s;
+}
+
+.boton-primario:hover {
+    background-color: var(--verde-bosque);
+    border-color: var(--verde-bosque);
+}
+
+.boton-secundario {
+    background-color: var(--negro-superficie);
+    color: var(--texto-claro);
+    padding: 0.9rem 1.8rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--borde-sutil);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.boton-secundario:hover {
+    border-color: var(--purpura-corrupcion);
+    background-color: rgba(62, 41, 84, 0.2);
+}
+
+.datos-rapidos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--borde-sutil);
+    padding-top: 1.2rem;
+    gap: 1rem;
+}
+
+.dato-clave {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--texto-secundario);
+    letter-spacing: 0.1em;
+}
+
+.dato-valor {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto-claro);
+}
+
+.marco-imagen {
+    position: relative;
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--negro-superficie);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.marco-imagen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+}
+
+.respaldo-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(155deg, var(--void-negro) 35%, var(--indigo-profundo) 75%, var(--purpura-corrupcion) 100%);
+    z-index: 1;
+}
+
+.texto-respaldo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    padding: 0.5rem 0.9rem;
+}
+
+.pie-marco {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background-color: rgba(7, 6, 10, 0.94);
+    border-top: 1px solid var(--borde-sutil);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--texto-secundario);
+}
+
+.marco-trailer {
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--negro-superficie);
+    overflow: hidden;
+}
+
+.marco-trailer video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background-color: var(--void-negro);
+    object-fit: cover;
+}
+
+.seccion {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--borde-sutil);
+}
+
+.encabezado-seccion {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.numero-seccion {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--verde-aurora);
+    font-size: 0.95rem;
+}
+
+.encabezado-seccion h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.descripcion-seccion {
+    color: var(--texto-secundario);
+    max-width: 65ch;
+    margin-bottom: 2rem;
+}
+
+.grilla-universo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.bloque-texto {
+    background-color: var(--negro-superficie);
+    border: 1px solid var(--borde-sutil);
+    padding: 2rem;
+}
+
+.bloque-texto h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--verde-aurora);
+}
+
+.bloque-texto p {
+    color: var(--texto-secundario);
+    margin-bottom: 1.1rem;
+}
+
+.bloque-texto p:last-child {
+    margin-bottom: 0;
+}
+
+.bloque-texto strong {
+    color: var(--texto-claro);
+    font-weight: 600;
+}
+
+.columna-artefactos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tarjeta-artefacto {
+    border: 1px solid var(--borde-sutil);
+    border-left: 3px solid var(--purpura-corrupcion);
+    background-color: var(--negro-superficie);
+    padding: 1.6rem;
+}
+
+.etiqueta-artefacto {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--verde-bosque);
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.tarjeta-artefacto h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.tarjeta-artefacto p {
+    color: var(--texto-secundario);
+    font-size: 0.94rem;
+}
+
+.selector-personalidades {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--borde-sutil);
+    margin-bottom: 1.5rem;
+}
+
+.btn-persona {
+    background-color: var(--void-negro);
+    color: var(--texto-secundario);
+    border: none;
+    border-right: 1px solid var(--borde-sutil);
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-persona:last-child {
+    border-right: none;
+}
+
+.btn-persona:hover {
+    background-color: var(--negro-superficie);
+    color: var(--texto-claro);
+}
+
+.btn-persona.activo {
+    background-color: var(--negro-superficie);
+    color: var(--texto-claro);
+    box-shadow: inset 0 -3px 0 var(--acento-activo);
+}
+
+.panel-personalidad {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--negro-superficie);
+    padding: 2.2rem;
+    gap: 2rem;
+    align-items: center;
+}
+
+.rol-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--acento-activo);
+    letter-spacing: 0.12em;
+    transition: color 0.25s;
+}
+
+.cabecera-persona h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0.3rem 0 1rem;
+}
+
+.info-persona p {
+    color: var(--texto-secundario);
+    margin-bottom: 1.2rem;
+}
+
+.lista-habilidades {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.lista-habilidades li {
+    font-size: 0.92rem;
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.lista-habilidades li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--acento-activo);
+    font-family: 'JetBrains Mono', monospace;
+    transition: color 0.25s;
+}
+
+.visual-martillo {
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--void-negro);
+    height: 230px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.visual-martillo img {
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.estado-martillo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--texto-secundario);
+}
+
+.linea-tiempo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.paso-ciclo {
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--negro-superficie);
+    padding: 1.8rem;
+}
+
+.paso-ciclo.destacado-void {
+    border-color: var(--purpura-corrupcion);
+    background: linear-gradient(180deg, rgba(62, 41, 84, 0.18) 0%, var(--negro-superficie) 100%);
+}
+
+.paso-ciclo.destacado-purpura {
+    border-color: var(--verde-bosque);
+}
+
+.dia-marca {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--verde-aurora);
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.paso-ciclo h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+}
+
+.paso-ciclo p {
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
+}
+
+.grilla-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.item-galeria {
+    position: relative;
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--negro-superficie);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-galeria img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    transition: transform 0.35s ease;
+}
+
+.item-galeria:hover img {
+    transform: scale(1.03);
+}
+
+.placeholder-galeria {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    z-index: 1;
+}
+
+.item-galeria figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 0.65rem 1rem;
+    background-color: rgba(7, 6, 10, 0.92);
+    border-top: 1px solid var(--borde-sutil);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.seccion-descarga {
+    border-bottom: none;
+}
+
+.caja-instalador {
+    border: 1px solid var(--verde-bosque);
+    background: linear-gradient(125deg, var(--void-negro) 55%, rgba(19, 13, 51, 0.65) 85%, rgba(62, 41, 84, 0.45) 100%);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.info-instalador h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.info-instalador p {
+    color: var(--texto-secundario);
+    max-width: 50ch;
+    margin-bottom: 1.4rem;
+}
+
+.detalles-archivo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+}
+
+.detalles-archivo strong {
+    color: var(--verde-aurora);
+}
+
+.accion-instalador {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.7rem;
+}
+
+.boton-descarga-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--verde-aurora);
+    color: var(--void-negro);
+    text-decoration: none;
+    padding: 1.15rem 2.4rem;
+    border: 1px solid var(--verde-aurora);
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.boton-descarga-final span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.08em;
+}
+
+.boton-descarga-final small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    margin-top: 0.2rem;
+}
+
+.boton-descarga-final:hover {
+    background-color: var(--verde-bosque);
+    border-color: var(--verde-bosque);
+}
+
+.mensaje-descarga {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--verde-aurora);
+}
+
+.pie-pagina {
+    border-top: 1px solid var(--borde-sutil);
+    background-color: var(--void-negro);
+    padding: 2rem 6%;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+}
+
+.visor-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(7, 6, 10, 0.96);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 2rem;
+}
+
+.visor-modal.abierto {
+    display: flex;
+}
+
+.contenido-modal {
+    max-width: 960px;
+    width: 100%;
+    border: 1px solid var(--borde-sutil);
+    background-color: var(--void-negro);
+    padding: 1rem;
+}
+
+.cerrar-modal {
+    background: none;
+    border: 1px solid var(--borde-sutil);
+    color: var(--texto-claro);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    margin-bottom: 0.8rem;
+}
+
+.contenido-modal img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+}
+
+.contenido-modal p {
+    margin-top: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+}
+
+@media (max-width: 900px) {
+    .portada,
+    .grilla-universo,
+    .panel-personalidad,
+    .linea-tiempo,
+    .grilla-galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .selector-personalidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .caja-instalador {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .accion-instalador {
+        align-items: flex-start;
+    }
+
+    .navegacion {
+        display: none;
+    }
+}

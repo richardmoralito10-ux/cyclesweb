@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYCLES — Archivo Oficial y Descarga</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <div class="marca">
+            <span class="indicador-estado" id="puntoEstado"></span>
+            <span class="titulo-logo">CYCLES</span>
+        </div>
+        <nav class="navegacion">
+            <a href="#trailer">Tráiler</a>
+            <a href="#universo">Universo</a>
+            <a href="#personalidades">Personalidades</a>
+            <a href="#ciclo">Ciclo de 7 Días</a>
+            <a href="#galeria">Galería</a>
+            <a href="#instalar" class="enlace-descarga">Instalar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portada">
+            <div class="portada-info">
+                <div class="etiqueta-tecnica">MUNDO ABIERTO 3D / SUPERVIVENCIA / AUTOMATIZACIÓN</div>
+                <h1>CYCLES</h1>
+                <p class="resumen-principal">
+                    Un mundo de montañas, bosques y ruinas está siendo consumido por The Void. Sobrevive al avance de la Corrupción cambiando tu identidad con cada amanecer.
+                </p>
+                <div class="acciones-portada">
+                    <a href="#instalar" class="boton-primario">Obtener Ejecutable</a>
+                    <a href="#trailer" class="boton-secundario">Ver Tráiler</a>
+                </div>
+                <div class="datos-rapidos">
+                    <div>
+                        <span class="dato-clave">CICLO CRÍTICO</span>
+                        <span class="dato-valor">07 DÍAS</span>
+                    </div>
+                    <div>
+                        <span class="dato-clave">IDENTIDADES</span>
+                        <span class="dato-valor">03 + UNIÓN</span>
+                    </div>
+                    <div>
+                        <span class="dato-clave">PLATAFORMA</span>
+                        <span class="dato-valor">WINDOWS PC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portada-visual">
+                <div class="marco-imagen">
+                    <img src="imagenes/portada.png" alt="Portada oficial de CYCLES" onerror="this.style.display='none'">
+                    <div class="respaldo-visual">
+                        <div class="aurora-fondo"></div>
+                        <span class="texto-respaldo">IMAGEN PRINCIPAL — imagenes/portada.png</span>
+                    </div>
+                    <div class="pie-marco">
+                        <span>SECTOR: VALLE DE LA CORRUPCIÓN</span>
+                        <span id="relojMundo">FASE: DÍA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trailer" class="seccion">
+            <div class="encabezado-seccion">
+                <span class="numero-seccion">01</span>
+                <h2>TRÁILER OFICIAL</h2>
+            </div>
+            <p class="descripcion-seccion">
+                Registro en movimiento del ciclo día-noche, la transformación del martillo y el avance de la Corrupción.
+            </p>
+
+            <div class="marco-trailer">
+                <video controls preload="metadata" poster="imagenes/portada.png">
+                    <source src="videos/trailer.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+               
+            </div>
+        </section>
+
+        <section id="universo" class="seccion">
+            <div class="encabezado-seccion">
+                <span class="numero-seccion">02</span>
+                <h2>EL MUNDO Y LA CORRUPCIÓN</h2>
+            </div>
+
+            <div class="grilla-universo">
+                <article class="bloque-texto">
+                    <h3>La amenaza de The Void</h3>
+                    <p>
+                        CYCLES combina aventura, construcción, combate y automatización en un entorno natural vivo lleno de minas, bosques y ruinas ancestrales. Una entidad conocida como <strong>The Void</strong> avanza progresivamente sobre el territorio, extendiendo la Corrupción y engendrando criaturas llamadas <strong>Heraldos</strong>.
+                    </p>
+                    <p>
+                        Durante el día puedes explorar, recolectar recursos y levantar estructuras. Al caer la noche, los Heraldos emergen y la dificultad escala con cada jornada. Sin embargo, la Corrupción no es solo un peligro: recolectarla permite forjar herramientas avanzadas, mejorar armamento y alimentar nueva tecnología.
+                    </p>
+                </article>
+
+                <div class="columna-artefactos">
+                    <div class="tarjeta-artefacto">
+                        <span class="etiqueta-artefacto">ARTEFACTO CENTRAL</span>
+                        <h3>El Martillo Cambiante</h3>
+                        <p>
+                            El vínculo físico entre todas tus identidades. Su color y funcionalidad mutan automáticamente con cada nuevo día para adaptarse a las necesidades de construcción, combate o ingeniería.
+                        </p>
+                    </div>
+                    <div class="tarjeta-artefacto">
+                        <span class="etiqueta-artefacto">INTERFAZ DIEGÉTICA</span>
+                        <h3>El Libro Interactivo</h3>
+                        <p>
+                            Sin tutoriales invasivos. El libro reescribe sus páginas según tu personalidad activa, permitiéndote gestionar inventario, planos, fabricación y desbloqueo de habilidades por descubrimiento propio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="personalidades" class="seccion">
+            <div class="encabezado-seccion">
+                <span class="numero-seccion">03</span>
+                <h2>PERSONALIDADES DEL PROTAGONISTA</h2>
+            </div>
+            <p class="descripcion-seccion">
+                Cada amanecer transforma tus capacidades. Selecciona un estado para inspeccionar cómo cambia tu interacción con el mundo y el color del martillo.
+            </p>
+
+            <div class="selector-personalidades">
+                <button class="btn-persona activo" data-persona="constructor">I. El Constructor</button>
+                <button class="btn-persona" data-persona="guerrero">II. El Guerrero</button>
+                <button class="btn-persona" data-persona="tecnico">III. El Técnico</button>
+                <button class="btn-persona" data-persona="union">IV. Unión Púrpura</button>
+            </div>
+
+            <div class="panel-personalidad" id="panelPersona">
+                <div class="info-persona">
+                    <div class="cabecera-persona">
+                        <span class="rol-tag" id="personaTag">CREATIVIDAD Y ESTRUCTURA</span>
+                        <h3 id="personaTitulo">El Constructor</h3>
+                    </div>
+                    <p id="personaDesc">
+                        Representa la creatividad. Permite recolectar materiales del entorno, fabricar objetos esenciales y levantar estructuras defensivas o bases completas para resistir el avance nocturno.
+                    </p>
+                    <ul class="lista-habilidades" id="personaLista">
+                        <li>Extracción optimizada de piedra, madera y minerales.</li>
+                        <li>Acceso a planos arquitectónicos y fortificaciones.</li>
+                        <li>El martillo adapta su energía para ensamblaje rápido.</li>
+                    </ul>
+                </div>
+                <div class="visual-martillo">
+                    <img id="imagenMartillo" src="imagenes/martillo1.png" alt="Martillo de El Constructor">
+                    <span class="estado-martillo" id="textoMartillo">MARTILLO: FASE 01</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="ciclo" class="seccion">
+            <div class="encabezado-seccion">
+                <span class="numero-seccion">04</span>
+                <h2>CRONOLOGÍA DEL SÉPTIMO DÍA</h2>
+            </div>
+
+            <div class="linea-tiempo">
+                <div class="paso-ciclo">
+                    <span class="dia-marca">DÍAS 01 — 06</span>
+                    <h3>Expansión y Defensa Nocturna</h3>
+                    <p>
+                        Alternancia constante entre exploración diurna y supervivencia nocturna. Cada personalidad aporta recursos y sistemas que potencian a las demás.
+                    </p>
+                </div>
+                <div class="paso-ciclo destacado-void">
+                    <span class="dia-marca">DÍA 07</span>
+                    <h3>Manifestación de The Void</h3>
+                    <p>
+                        The Void aparece personalmente, destruye parte de tus construcciones y expande la Corrupción por múltiples regiones antes de retirarse al Valle de la Corrupción.
+                    </p>
+                </div>
+                <div class="paso-ciclo destacado-purpura">
+                    <span class="dia-marca">DESENLACE</span>
+                    <h3>Batalla y Mundo Libre</h3>
+                    <p>
+                        En el Valle, el Guerrero canaliza temporalmente las habilidades de todas las personalidades. Al vencer, el martillo se torna púrpura permanente y el mundo queda abierto para seguir creando sin límites.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="seccion">
+            <div class="encabezado-seccion">
+                <span class="numero-seccion">05</span>
+                <h2>REGISTRO VISUAL</h2>
+            </div>
+            <p class="descripcion-seccion">
+                Capturas del entorno 3D, sistemas eléctricos y zonas afectadas por la Corrupción. Haz clic en cualquier imagen para ampliarla.
+            </p>
+
+            <div class="grilla-galeria">
+                <figure class="item-galeria" data-titulo="Bioma de Bosques y Aurora">
+                    <img src="imagenes/captura1.jpg" alt="Bosques y montañas en CYCLES" onerror="this.style.display='none'">
+                    <div class="placeholder-galeria">imagenes/captura1.jpg</div>
+                    <figcaption>01 / Bioma Natural</figcaption>
+                </figure>
+                <figure class="item-galeria" data-titulo="Automatización y Circuitos de Rayos">
+                    <img src="imagenes/captura2.jpg" alt="Máquinas del Técnico" onerror="this.style.display='none'">
+                    <div class="placeholder-galeria">imagenes/captura2.jpg</div>
+                    <figcaption>02 / Ingeniería del Técnico</figcaption>
+                </figure>
+                <figure class="item-galeria" data-titulo="Incursión Nocturna de Heraldos">
+                    <img src="imagenes/captura3.jpg" alt="Heraldos del Void en la noche" onerror="this.style.display='none'">
+                    <div class="placeholder-galeria">imagenes/captura3.jpg</div>
+                    <figcaption>03 / Heraldos del Void</figcaption>
+                </figure>
+                <figure class="item-galeria" data-titulo="El Valle de la Corrupción">
+                    <img src="imagenes/captura4.jpg" alt="Valle de la Corrupción" onerror="this.style.display='none'">
+                    <div class="placeholder-galeria">imagenes/captura4.jpg</div>
+                    <figcaption>04 / Valle de la Corrupción</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="instalar" class="seccion seccion-descarga">
+            <div class="caja-instalador">
+                <div class="info-instalador">
+                    <span class="etiqueta-tecnica">DISTRIBUCIÓN OFICIAL</span>
+                    <h2>INSTALAR CYCLES</h2>
+                    <p>
+                        Descarga el paquete ejecutable directo para Windows. No requiere launchers externos ni conexión permanente.
+                    </p>
+                    <div class="detalles-archivo">
+                        <span>ARCHIVO: <strong>CYCLES_Instalador.exe</strong></span>
+                        <span>VERSIÓN: <strong>1.0.0 Release</strong></span>
+                        <span>ESTADO: <strong>Listo para ejecutar</strong></span>
+                    </div>
+                </div>
+                <div class="accion-instalador">
+                    <a href="descargas/CYCLES_Instalador.exe" download="CYCLES_Instalador.exe" class="boton-descarga-final" id="btnDescargar">
+                        <span>DESCARGAR EJECUTABLE</span>
+                        <small>Windows 10 / 11 (64-bit)</small>
+                    </a>
+                    <span class="mensaje-descarga" id="estadoDescarga"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <span>CYCLES — Universo Original</span>
+        <span>Archivo del Proyecto</span>
+    </footer>
+
+    <div class="visor-modal" id="visorModal">
+        <div class="contenido-modal">
+            <button class="cerrar-modal" id="cerrarModal">CERRAR [ESC]</button>
+            <img id="imagenAmpliada" src="" alt="Vista previa">
+            <p id="tituloAmpliado"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
